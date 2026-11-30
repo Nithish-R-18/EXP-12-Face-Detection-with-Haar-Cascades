@@ -48,13 +48,51 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # Step 1: Read the image and convert the image into RGB
-image = cv2.imread('my photo.jpeg')  # Replace with your image path
+image = cv2.imread('group.jpeg')  # Replace with your image path
+
+if image is None:
+    raise FileNotFoundError("Image 'my photo.jpeg' was not found. Check the file name and notebook folder.")
+
 image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
 # Step 2: Display the original image
 plt.imshow(image_rgb)
 plt.title("Original Image")
 plt.axis('on')
+plt.show()
+
+# Load the pre-trained Haar Cascade face detector
+face_cascade = cv2.CascadeClassifier(
+    cv2.data.haarcascades + 'haarcascade_frontalface_default.xml'
+)
+
+if face_cascade.empty():
+    raise RuntimeError("Could not load the Haar Cascade face detector.")
+
+# Convert the image to grayscale and detect faces
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+faces = face_cascade.detectMultiScale(
+    gray,
+    scaleFactor=1.1,
+    minNeighbors=5,
+    minSize=(30, 30)
+)
+
+print("Number of faces detected:", len(faces))
+
+# Draw a rectangle around each detected face
+face_result = image.copy()
+
+for (x, y, w, h) in faces:
+    cv2.rectangle(face_result, (x, y), (x + w, y + h), (0, 255, 0), 7)
+
+# Display the face-detection result
+face_result_rgb = cv2.cvtColor(face_result, cv2.COLOR_BGR2RGB)
+plt.figure(figsize=(8, 6))
+plt.imshow(face_result_rgb)
+plt.title("Face Detection Result")
+plt.axis('off')
 plt.show()
 
 # Step 4: Set the pixels to display the ROI (Region of Interest)
@@ -85,7 +123,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # Step 1: Read the image and convert it to RGB for displaying
-image = cv2.imread('my photo.jpeg')  # Replace with your actual image file path
+image = cv2.imread('group.jpeg')  # Replace with your actual image file path
 image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)  # Convert BGR to RGB
 
 # Original Image
@@ -141,7 +179,7 @@ class_labels = {0: 'background', 1: 'aeroplane', 2: 'bicycle', 3: 'bird', 4: 'bo
                 18: 'sofa', 19: 'train', 20: 'tvmonitor'}
 
 # Step 5: Read the image
-image = cv2.imread('my photo.jpeg')  # Replace with your image path
+image = cv2.imread('group.jpeg')  # Replace with your image path
 (h, w) = image.shape[:2]
 
 # Convert image to RGB for displaying with Matplotlib
@@ -173,37 +211,45 @@ plt.title("Object Detection with MobileNet-SSD")
 plt.axis("off")
 plt.show()
 
+
 ```
 ## Output:
 
 ### Original Image
 
 
-<img width="460" height="535" alt="Screenshot 2026-11-29 160851" src="https://github.com/user-attachments/assets/facc6d67-38eb-4684-8349-63ce5ca25738" />
+<img width="827" height="623" alt="Screenshot 2026-11-30 185217" src="https://github.com/user-attachments/assets/49656f5e-0879-4092-92e3-f1168371b381" />
 
 
 ### Segmented ROI
 
 
-<img width="392" height="522" alt="Screenshot 2026-11-29 160900" src="https://github.com/user-attachments/assets/8f8fd8c9-cc94-4e28-a564-17f48b7392d4" />
+<img width="737" height="582" alt="Screenshot 2026-11-30 185233" src="https://github.com/user-attachments/assets/3cae6a6d-3c76-4791-9eed-a5dfae4d68e2" />
 
 
 ### Canny Edge Detection
 
 
-<img width="391" height="520" alt="Screenshot 2026-11-29 160910" src="https://github.com/user-attachments/assets/f99124f9-8ae0-4eba-9a40-94e0919f7782" />
+<img width="787" height="587" alt="Screenshot 2026-11-30 185241" src="https://github.com/user-attachments/assets/0f8cd172-771f-42ba-b84a-bd477a0e2a99" />
 
 
 ### Handwriting Detection
 
 
-<img width="395" height="520" alt="Screenshot 2026-11-29 160918" src="https://github.com/user-attachments/assets/ac1fb46c-4f34-43e2-a65f-72f6d835df34" />
+<img width="745" height="581" alt="Screenshot 2026-11-30 185248" src="https://github.com/user-attachments/assets/514399c1-849a-48d3-b411-fa422704bb27" />
 
 
 ### Object Detection with MobileNet-SSD
 
 
-<img width="426" height="518" alt="Screenshot 2026-11-29 160926" src="https://github.com/user-attachments/assets/6389d77b-4a16-4383-bc0b-872bce515639" />
+<img width="753" height="580" alt="Screenshot 2026-11-30 185302" src="https://github.com/user-attachments/assets/683b6707-31f9-4133-a195-60931208264f" />
+
+
+### Face Detection Result
+
+
+<img width="970" height="692" alt="Screenshot 2026-11-30 185226" src="https://github.com/user-attachments/assets/d9e7538f-f4d6-4167-9d37-971c1f7405cb" />
+
 
 
 ## Result:
